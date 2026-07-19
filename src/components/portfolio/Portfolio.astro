@@ -1,0 +1,26 @@
+---
+import Icon from "@/components/shared/Icon.astro";
+import MediaFrame from "@/components/shared/MediaFrame.astro";
+import SectionHeading from "@/components/shared/SectionHeading.astro";
+import type { PageConfig, SectionVariant } from "@/types/site";
+
+const { page, variant = "grid" } = Astro.props as { page: PageConfig; variant?: SectionVariant };
+const content = page.content.portfolio;
+---
+
+<section class:list={["section", "portfolio", `portfolio--${variant}`]} id="portfolio" data-carousel={variant === "carousel" ? "true" : undefined}>
+  <div class="container">
+    <div class="portfolio__header" data-reveal>
+      <SectionHeading eyebrow={content.eyebrow} title={content.title} description={content.description} />
+      {variant === "carousel" && <div class="carousel-controls"><button type="button" data-carousel-direction="prev" aria-label="Ver projeto anterior"><Icon name="arrow" size={20} /></button><button type="button" data-carousel-direction="next" aria-label="Ver próximo projeto"><Icon name="arrow" size={20} /></button></div>}
+    </div>
+    <div class="portfolio__grid" data-carousel-track={variant === "carousel" ? "true" : undefined}>
+      {content.items?.map((item, index) => (
+        <article class="portfolio-item" data-reveal style={`--item-index:${index}`}>
+          <MediaFrame media={{ alt: `Composição abstrata para ${item.title}`, ratio: index === 0 ? "landscape" : index % 2 ? "portrait" : "square" }} index={index} />
+          <div class="portfolio-item__caption"><div><p>{item.meta}</p><h3>{item.title}</h3></div><span>{item.description}</span></div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

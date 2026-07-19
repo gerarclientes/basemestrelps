@@ -1,0 +1,26 @@
+---
+import Icon from "./Icon.astro";
+
+interface Props {
+  href: string;
+  label: string;
+  variant?: "primary" | "secondary" | "text";
+  icon?: "arrow" | "whatsapp";
+  class?: string;
+  ariaLabel?: string;
+}
+
+const { href, label, variant = "primary", icon, class: className = "", ariaLabel } = Astro.props;
+const external = href.startsWith("http");
+---
+
+<a
+  class:list={["button", `button--${variant}`, className]}
+  href={href}
+  aria-label={ariaLabel || label}
+  target={external ? "_blank" : undefined}
+  rel={external ? "noopener noreferrer" : undefined}
+>
+  <span>{label}</span>
+  {icon && <Icon name={icon} size={19} />}
+</a>

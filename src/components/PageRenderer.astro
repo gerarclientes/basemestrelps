@@ -1,0 +1,27 @@
+---
+import Audience from "@/components/audience/Audience.astro";
+import FinalCta from "@/components/cta/FinalCta.astro";
+import Differentials from "@/components/differentials/Differentials.astro";
+import Faq from "@/components/faq/Faq.astro";
+import Footer from "@/components/footer/Footer.astro";
+import Hero from "@/components/hero/Hero.astro";
+import Location from "@/components/location/Location.astro";
+import Portfolio from "@/components/portfolio/Portfolio.astro";
+import Problem from "@/components/problem/Problem.astro";
+import Process from "@/components/process/Process.astro";
+import Services from "@/components/services/Services.astro";
+import Solution from "@/components/solution/Solution.astro";
+import Trust from "@/components/trust/Trust.astro";
+import type { PageConfig, SectionKey } from "@/types/site";
+
+const { page } = Astro.props as { page: PageConfig };
+const componentMap = { hero: Hero, problem: Problem, solution: Solution, services: Services, process: Process, differentials: Differentials, trust: Trust, audience: Audience, portfolio: Portfolio, location: Location, faq: Faq, cta: FinalCta };
+const renderedSections = page.sections.order
+  .filter((key) => page.sections.enabled[key])
+  .map((key: SectionKey) => ({ key, Component: componentMap[key], variant: page.sections.variants[key] }));
+---
+
+<main>
+  {renderedSections.map(({ key, Component, variant }) => <Component page={page} variant={variant} data-section={key} />)}
+</main>
+<Footer page={page} />

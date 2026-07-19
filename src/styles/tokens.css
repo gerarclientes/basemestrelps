@@ -1,0 +1,56 @@
+:root {
+  --color-primary: #0a5c4a;
+  --color-primary-contrast: #ffffff;
+  --color-secondary: #12372f;
+  --color-accent: #e6a23c;
+  --color-background: #f3f6f3;
+  --color-surface: #ffffff;
+  --color-surface-alt: #e3ece7;
+  --color-text: #10231e;
+  --color-text-muted: #5c6d67;
+  --color-border: #c9d6d0;
+  --color-whatsapp: #167a52;
+  --color-whatsapp-contrast: #ffffff;
+
+  --font-heading: "Arial Narrow", "Aptos Display", "Helvetica Neue", sans-serif;
+  --font-body: "Aptos", "Segoe UI", Arial, sans-serif;
+  --font-accent: "Aptos Mono", "SFMono-Regular", monospace;
+
+  --container-width: 78rem;
+  --content-width: 46rem;
+  --narrow-width: 36rem;
+  --section-spacing: clamp(4.75rem, 9vw, 8.5rem);
+  --grid-gap: clamp(1.1rem, 2.5vw, 2rem);
+  --page-gutter: clamp(1rem, 4vw, 2.5rem);
+
+  --radius-small: 0.35rem;
+  --radius-medium: 0.75rem;
+  --radius-large: 1.25rem;
+  --button-radius: 0.45rem;
+
+  --shadow-small: 0 0.5rem 1.6rem rgb(14 36 54 / 0.07);
+  --shadow-medium: 0 1.5rem 4rem rgb(14 36 54 / 0.11);
+
+  --transition-fast: 160ms ease;
+  --transition-default: 280ms cubic-bezier(0.22, 1, 0.36, 1);
+
+  --text-display: clamp(3.35rem, 8vw, 7.8rem);
+  --text-h1: clamp(2.65rem, 6.2vw, 5.7rem);
+  --text-h2: clamp(2.15rem, 4.5vw, 4.2rem);
+  --text-h3: clamp(1.22rem, 2vw, 1.58rem);
+  --text-h4: clamp(1.05rem, 1.5vw, 1.23rem);
+  --text-large: clamp(1.08rem, 1.8vw, 1.32rem);
+  --text-body: clamp(1rem, 1.1vw, 1.08rem);
+  --text-small: clamp(0.84rem, 0.9vw, 0.93rem);
+  --text-label: 0.76rem;
+  --text-button: 0.94rem;
+}
+
+/* Exemplo de fonte local. Copie, ajuste o nome e descomente após adicionar WOFF2 em public/fonts.
+@font-face {
+  font-family: "Marca Heading";
+  src: url("/fonts/marca-heading.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 400 800;
+}
+*/

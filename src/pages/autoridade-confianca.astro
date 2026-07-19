@@ -1,0 +1,9 @@
+---
+import PageRenderer from "@/components/PageRenderer.astro";
+import { pages } from "@/data/sites";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+
+const page = pages.authority;
+---
+
+<BaseLayout page={page}><PageRenderer page={page} /></BaseLayout>

@@ -1,0 +1,29 @@
+---
+import Button from "@/components/shared/Button.astro";
+import Icon from "@/components/shared/Icon.astro";
+import { buildWhatsAppLink } from "@/lib/whatsapp";
+import type { PageConfig } from "@/types/site";
+
+const { page } = Astro.props as { page: PageConfig };
+const ctaHref = buildWhatsAppLink(page.whatsapp, page.whatsapp.primaryMessage);
+---
+
+<header class="site-header" data-header>
+  <div class="container site-header__inner">
+    <a class="brand" href={page.path} aria-label={`${page.company.name}, página inicial`}>
+      {page.company.logo ? <img src={page.company.logo} alt={page.company.name} width="168" height="48" /> : <><span class="brand__mark" aria-hidden="true">{page.company.shortName}</span><span class="brand__text"><strong>{page.company.name}</strong><small>{page.company.descriptor}</small></span></>}
+    </a>
+
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Abrir menu" data-menu-toggle>
+      <span class="menu-toggle__open"><Icon name="menu" size={24} /></span>
+      <span class="menu-toggle__close"><Icon name="close" size={24} /></span>
+    </button>
+
+    <nav class="site-menu" id="site-menu" aria-label="Navegação principal" data-menu>
+      <ul>
+        {page.navigation.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+      </ul>
+      <Button href={ctaHref} label={page.whatsapp.ctaPrimary} icon="whatsapp" class="site-menu__cta" />
+    </nav>
+  </div>
+</header>

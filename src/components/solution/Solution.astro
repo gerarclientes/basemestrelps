@@ -1,0 +1,28 @@
+---
+import Button from "@/components/shared/Button.astro";
+import Icon from "@/components/shared/Icon.astro";
+import SectionHeading from "@/components/shared/SectionHeading.astro";
+import { buildWhatsAppLink } from "@/lib/whatsapp";
+import type { PageConfig, SectionVariant } from "@/types/site";
+
+const { page, variant = "feature-plus" } = Astro.props as { page: PageConfig; variant?: SectionVariant };
+const content = page.content.solution;
+const ctaHref = buildWhatsAppLink(page.whatsapp, content.ctaMessage || page.whatsapp.primaryMessage);
+---
+
+<section class:list={["section", "solution", `solution--${variant}`]} id="solucao">
+  <div class="container solution__layout">
+    <div class="solution__lead" data-reveal>
+      <SectionHeading eyebrow={content.eyebrow} title={content.title} description={content.description} />
+      {content.ctaLabel && <Button href={ctaHref} label={content.ctaLabel} icon="arrow" variant={page.id === "premium" ? "text" : "primary"} />}
+    </div>
+    <div class="solution__points">
+      {content.items?.map((item, index) => (
+        <article class="solution-point" data-reveal style={`--item-index:${index}`}>
+          <span class="solution-point__icon"><Icon name={item.icon || "check"} size={20} /></span>
+          <div><h3>{item.title}</h3><p>{item.description}</p></div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

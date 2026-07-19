@@ -1,0 +1,26 @@
+---
+import Icon from "@/components/shared/Icon.astro";
+import SectionHeading from "@/components/shared/SectionHeading.astro";
+import type { PageConfig, SectionVariant } from "@/types/site";
+
+const { page, variant = "commitments" } = Astro.props as { page: PageConfig; variant?: SectionVariant };
+const content = page.content.trust;
+---
+
+<section class:list={["section", "trust", `trust--${variant}`]} id="confianca">
+  <div class="container trust__layout">
+    <div class="trust__lead" data-reveal>
+      <SectionHeading eyebrow={content.eyebrow} title={content.title} description={content.description} />
+      <p class="trust__note"><Icon name="shield" size={21} /> Provas reais podem substituir este bloco quando forem fornecidas e validadas.</p>
+    </div>
+    <div class="trust__items">
+      {content.items?.map((item, index) => (
+        <article class="trust-item" data-reveal style={`--item-index:${index}`}>
+          <span>{String(index + 1).padStart(2, "0")}</span>
+          <h3>{item.title}</h3>
+          <p>{item.description}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

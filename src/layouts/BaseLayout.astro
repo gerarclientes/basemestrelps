@@ -1,0 +1,60 @@
+---
+import "@/styles/tokens.css";
+import "@/styles/global.css";
+import "@/styles/components.css";
+import Header from "@/components/header/Header.astro";
+import MobileCtaBar from "@/components/shared/MobileCtaBar.astro";
+import ModelSwitcher from "@/components/shared/ModelSwitcher.astro";
+import WhatsAppFloat from "@/components/shared/WhatsAppFloat.astro";
+import { projectConfig } from "@/config/project";
+import { identityStyle } from "@/lib/tokens";
+import type { PageConfig } from "@/types/site";
+
+const { page } = Astro.props as { page: PageConfig };
+const sameAs = Object.values(page.company.links).filter(Boolean);
+const schema = {
+  "@context": "https://schema.org",
+  "@type": page.seo.schemaType,
+  name: page.company.name,
+  description: page.seo.description,
+  url: page.seo.canonical,
+  areaServed: page.company.serviceArea,
+  address: page.company.address && !page.isDemo ? page.company.address : undefined,
+  telephone: page.whatsapp.number && !page.isDemo ? `+${page.whatsapp.number}` : undefined,
+  sameAs: sameAs.length ? sameAs : undefined
+};
+---
+
+<!doctype html>
+<html lang="pt-BR" class={page.identity.themeClass} style={identityStyle(page.identity)}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content={page.identity.colors.background} />
+    <meta name="robots" content={page.isDemo ? "noindex, nofollow" : "index, follow"} />
+    <title>{page.seo.title}</title>
+    <meta name="description" content={page.seo.description} />
+    <link rel="canonical" href={page.seo.canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content={page.seo.locale} />
+    <meta property="og:title" content={page.seo.title} />
+    <meta property="og:description" content={page.seo.description} />
+    <meta property="og:url" content={page.seo.canonical} />
+    <meta property="og:image" content={page.seo.ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
+    <script is:inline>document.documentElement.classList.add("js");</script>
+  </head>
+  <body class:list={[`system-${page.id}`, page.isDemo && "is-demo"]}>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    {projectConfig.showModelSwitcher && <ModelSwitcher current={page.id} />}
+    <Header page={page} />
+    <div id="conteudo"><slot /></div>
+    <WhatsAppFloat page={page} />
+    <MobileCtaBar page={page} />
+    <script>
+      import "@/scripts/site.ts";
+    </script>
+  </body>
+</html>

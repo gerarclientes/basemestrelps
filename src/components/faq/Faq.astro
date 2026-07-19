@@ -1,0 +1,21 @@
+---
+import SectionHeading from "@/components/shared/SectionHeading.astro";
+import type { PageConfig, SectionVariant } from "@/types/site";
+
+const { page, variant = "cards" } = Astro.props as { page: PageConfig; variant?: SectionVariant };
+const content = page.content.faq;
+---
+
+<section class:list={["section", "faq", `faq--${variant}`]} id="faq">
+  <div class="container faq__layout">
+    <SectionHeading eyebrow={content.eyebrow} title={content.title} description={content.description} data-reveal />
+    <div class="faq__items">
+      {content.faqs.map((item, index) => (
+        <details class="faq-item" data-reveal style={`--item-index:${index}`}>
+          <summary><span>{item.question}</span><i aria-hidden="true"></i></summary>
+          <div class="faq-item__answer"><p>{item.answer}</p></div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

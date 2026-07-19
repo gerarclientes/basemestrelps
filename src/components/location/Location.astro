@@ -1,0 +1,27 @@
+---
+import Button from "@/components/shared/Button.astro";
+import Icon from "@/components/shared/Icon.astro";
+import SectionHeading from "@/components/shared/SectionHeading.astro";
+import { buildWhatsAppLink } from "@/lib/whatsapp";
+import type { PageConfig, SectionVariant } from "@/types/site";
+
+const { page, variant = "split" } = Astro.props as { page: PageConfig; variant?: SectionVariant };
+const content = page.content.location;
+const ctaHref = buildWhatsAppLink(page.whatsapp, `Olá! Gostaria de confirmar atendimento em ${page.company.city} e região.`);
+---
+
+<section class:list={["section", "location", `location--${variant}`]} id="localizacao">
+  <div class="container location__layout">
+    <div class="location__content" data-reveal>
+      <SectionHeading eyebrow={content.eyebrow} title={content.title} description={content.description} />
+      {content.support && <p class="microcopy"><Icon name="pin" size={19} />{content.support}</p>}
+      {content.ctaLabel && <Button href={ctaHref} label={content.ctaLabel} icon="arrow" />}
+    </div>
+    <div class="location__area" data-reveal>
+      <p class="location__label">Região principal</p>
+      <strong>{page.company.region}</strong>
+      <ul>{page.company.serviceArea.map((area) => <li><Icon name="check" size={17} />{area}</li>)}</ul>
+      {page.company.links.maps && <a href={page.company.links.maps} target="_blank" rel="noopener noreferrer">Abrir no Google Maps <Icon name="arrow" size={17} /></a>}
+    </div>
+  </div>
+</section>

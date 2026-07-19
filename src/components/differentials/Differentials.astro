@@ -1,0 +1,22 @@
+---
+import Icon from "@/components/shared/Icon.astro";
+import SectionHeading from "@/components/shared/SectionHeading.astro";
+import type { PageConfig, SectionVariant } from "@/types/site";
+
+const { page, variant = "cards" } = Astro.props as { page: PageConfig; variant?: SectionVariant };
+const content = page.content.differentials;
+---
+
+<section class:list={["section", "differentials", `differentials--${variant}`]} id="diferenciais">
+  <div class="container differentials__layout">
+    <SectionHeading eyebrow={content.eyebrow} title={content.title} description={content.description} data-reveal />
+    <div class="differentials__list">
+      {content.items?.map((item, index) => (
+        <article class="differential" data-reveal style={`--item-index:${index}`}>
+          {variant === "comparison" && item.meta ? <p class="differential__contrast">{item.meta}</p> : <span class="differential__icon"><Icon name={item.icon || "check"} size={20} /></span>}
+          <div><h3>{item.title}</h3><p>{item.description}</p></div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

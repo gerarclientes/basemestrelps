@@ -1,0 +1,22 @@
+---
+import Icon from "@/components/shared/Icon.astro";
+import SectionHeading from "@/components/shared/SectionHeading.astro";
+import type { PageConfig, SectionVariant } from "@/types/site";
+
+const { page, variant = "list" } = Astro.props as { page: PageConfig; variant?: SectionVariant };
+const content = page.content.audience;
+---
+
+<section class:list={["section", "audience", `audience--${variant}`]} id="para-quem">
+  <div class="container audience__layout">
+    <SectionHeading eyebrow={content.eyebrow} title={content.title} description={content.description} data-reveal />
+    <div class="audience__items">
+      {content.items?.map((item, index) => (
+        <article class="audience-item" data-reveal style={`--item-index:${index}`}>
+          <span><Icon name="arrow" size={19} /></span>
+          <div><h3>{item.title}</h3><p>{item.description}</p></div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

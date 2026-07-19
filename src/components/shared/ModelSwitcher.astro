@@ -1,0 +1,13 @@
+---
+import { pageList } from "@/data/sites";
+import type { SystemId } from "@/types/site";
+
+const { current } = Astro.props as { current: SystemId };
+---
+
+<nav class="model-switcher" aria-label="Alternar demonstração">
+  <span>Modelo</span>
+  {pageList.map((item) => (
+    <a href={item.path} aria-current={item.id === current ? "page" : undefined}>{item.label}</a>
+  ))}
+</nav>

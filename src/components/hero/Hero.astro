@@ -1,0 +1,31 @@
+---
+import Button from "@/components/shared/Button.astro";
+import Icon from "@/components/shared/Icon.astro";
+import MediaFrame from "@/components/shared/MediaFrame.astro";
+import { buildWhatsAppLink } from "@/lib/whatsapp";
+import type { HeroVariant, PageConfig } from "@/types/site";
+
+const { page, variant = "split-right" } = Astro.props as { page: PageConfig; variant?: HeroVariant };
+const content = page.content.hero;
+const ctaHref = buildWhatsAppLink(page.whatsapp, page.whatsapp.primaryMessage);
+const hasMedia = variant !== "no-image" && variant !== "centered";
+---
+
+<section class:list={["hero", `hero--${variant}`]} id="inicio">
+  <div class="container hero__layout">
+    <div class="hero__content" data-reveal>
+      {content.eyebrow && <p class="eyebrow">{content.eyebrow}</p>}
+      <h1>{content.title}</h1>
+      <p class="hero__description">{content.description}</p>
+      <div class="hero__actions">
+        <Button href={ctaHref} label={content.primaryCta} icon="whatsapp" />
+        <Button href={content.secondaryHref} label={content.secondaryCta} variant="secondary" icon="arrow" />
+      </div>
+      <ul class="hero__proofs" aria-label="Pontos de confiança">
+        {content.proofPoints.map((item) => <li><Icon name="check" size={17} />{item}</li>)}
+      </ul>
+    </div>
+    {hasMedia && <div class="hero__media" data-reveal><MediaFrame media={content.media} eager={true} /></div>}
+  </div>
+  {page.id === "premium" && <p class="hero__edition" aria-hidden="true">Edição 01 — base visual</p>}
+</section>

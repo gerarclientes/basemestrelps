@@ -1,0 +1,42 @@
+---
+import Icon from "@/components/shared/Icon.astro";
+import { buildWhatsAppLink } from "@/lib/whatsapp";
+import type { PageConfig } from "@/types/site";
+
+const { page } = Astro.props as { page: PageConfig };
+const whatsappHref = buildWhatsAppLink(page.whatsapp, page.whatsapp.alternateMessage);
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container site-footer__grid">
+    <div class="site-footer__brand">
+      <a class="brand brand--footer" href={page.path}><span class="brand__mark">{page.company.shortName}</span><span class="brand__text"><strong>{page.company.name}</strong><small>{page.company.descriptor}</small></span></a>
+      <p>{page.content.footerDescription}</p>
+    </div>
+    <div>
+      <h2>Navegação</h2>
+      <ul>{page.navigation.slice(0, 4).map((item) => <li><a href={item.href}>{item.label}</a></li>)}</ul>
+    </div>
+    <div>
+      <h2>Contato</h2>
+      <ul>
+        <li><a href={whatsappHref} target={whatsappHref.startsWith("http") ? "_blank" : undefined} rel={whatsappHref.startsWith("http") ? "noopener noreferrer" : undefined}>{page.whatsapp.ctaAlternate}</a></li>
+        <li>{page.company.region}</li>
+        <li>{page.company.businessHours}</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Links</h2>
+      <ul>
+        {page.company.links.instagram && <li><a href={page.company.links.instagram} target="_blank" rel="noopener noreferrer"><Icon name="instagram" size={16} /> Instagram</a></li>}
+        {page.company.links.maps && <li><a href={page.company.links.maps} target="_blank" rel="noopener noreferrer"><Icon name="pin" size={16} /> Google Maps</a></li>}
+        {!page.company.links.instagram && !page.company.links.maps && <li>Redes a configurar</li>}
+      </ul>
+    </div>
+  </div>
+  <div class="container site-footer__bottom">
+    <p>© {year} {page.company.name}. Todos os direitos reservados.</p>
+    {page.isDemo && <p>Conteúdo fictício • demonstração com noindex</p>}
+  </div>
+</footer>

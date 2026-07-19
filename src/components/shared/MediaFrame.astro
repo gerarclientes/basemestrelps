@@ -1,0 +1,40 @@
+---
+interface Props {
+  media?: {
+    src?: string;
+    alt: string;
+    position?: string;
+    ratio?: "portrait" | "landscape" | "square";
+    label?: string;
+  };
+  eager?: boolean;
+  index?: number;
+}
+
+const { media, eager = false, index = 0 } = Astro.props;
+const ratio = media?.ratio || "landscape";
+const sizes = ratio === "portrait" ? { width: 800, height: 1040 } : ratio === "square" ? { width: 900, height: 900 } : { width: 1200, height: 800 };
+---
+
+<figure class:list={["media-frame", `media-frame--${ratio}`, `media-frame--tone-${(index % 5) + 1}`]}>
+  {media?.src ? (
+    <img
+      src={media.src}
+      alt={media.alt}
+      width={sizes.width}
+      height={sizes.height}
+      loading={eager ? "eager" : "lazy"}
+      decoding="async"
+      fetchpriority={eager ? "high" : "auto"}
+      style={`object-position:${media.position || "50% 50%"}`}
+    />
+  ) : (
+    <div class="media-frame__abstract" role="img" aria-label={media?.alt || "Composição gráfica abstrata"}>
+      <span class="media-shape media-shape--one"></span>
+      <span class="media-shape media-shape--two"></span>
+      <span class="media-shape media-shape--three"></span>
+      <span class="media-grid" aria-hidden="true"></span>
+    </div>
+  )}
+  {media?.label && <figcaption>{media.label}</figcaption>}
+</figure>

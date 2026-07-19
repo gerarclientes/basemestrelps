@@ -1,0 +1,17 @@
+---
+interface Props {
+  eyebrow?: string;
+  title: string;
+  description?: string;
+  align?: "left" | "center";
+  compact?: boolean;
+}
+
+const { eyebrow, title, description, align = "left", compact = false } = Astro.props;
+---
+
+<header class:list={["section-heading", `section-heading--${align}`, compact && "section-heading--compact"]}>
+  {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+  <h2>{title}</h2>
+  {description && <p class="section-heading__description">{description}</p>}
+</header>

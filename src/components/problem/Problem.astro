@@ -1,0 +1,27 @@
+---
+import SectionHeading from "@/components/shared/SectionHeading.astro";
+import type { PageConfig, SectionVariant } from "@/types/site";
+
+const { page, variant = "numbered-grid" } = Astro.props as { page: PageConfig; variant?: SectionVariant };
+const content = page.content.problem;
+---
+
+<section class:list={["section", "problem", `problem--${variant}`]} id="contexto">
+  <div class="container">
+    <div class="problem__intro" data-reveal>
+      <SectionHeading eyebrow={content.eyebrow} title={content.title} description={content.description} />
+      {content.support && <p class="statement">{content.support}</p>}
+    </div>
+    {content.items?.length && (
+      <div class:list={["content-grid", `content-grid--${variant}`]} data-stagger>
+        {content.items.map((item, index) => (
+          <article class="content-card" data-reveal style={`--item-index:${index}`}>
+            <span class="content-card__index">{String(index + 1).padStart(2, "0")}</span>
+            <h3>{item.title}</h3>
+            <p>{item.description}</p>
+          </article>
+        ))}
+      </div>
+    )}
+  </div>
+</section>

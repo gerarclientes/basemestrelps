@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#F5F4F0"/>
+  <rect x="48" y="48" width="1104" height="534" rx="28" fill="#183B56"/>
+  <path d="M760 48h392v534H620c112-99 136-198 140-296 3-92-22-162 0-238Z" fill="#A8763E" opacity=".85"/>
+  <circle cx="1010" cy="160" r="116" fill="#F5F4F0" opacity=".18"/>
+  <text x="105" y="260" fill="#fff" font-family="Arial, sans-serif" font-size="34" letter-spacing="8">BASE MESTRE</text>
+  <text x="105" y="350" fill="#fff" font-family="Georgia, serif" font-size="72">Landing pages</text>
+  <text x="105" y="418" fill="#DCE5E9" font-family="Arial, sans-serif" font-size="31">Negócios locais e prestadores de serviços</text>
+</svg>

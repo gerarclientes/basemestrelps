@@ -1,0 +1,25 @@
+---
+import Button from "@/components/shared/Button.astro";
+import SectionHeading from "@/components/shared/SectionHeading.astro";
+import { buildWhatsAppLink } from "@/lib/whatsapp";
+import type { PageConfig, SectionVariant } from "@/types/site";
+
+const { page, variant = "horizontal" } = Astro.props as { page: PageConfig; variant?: SectionVariant };
+const content = page.content.process;
+const ctaHref = buildWhatsAppLink(page.whatsapp, page.whatsapp.primaryMessage);
+---
+
+<section class:list={["section", "process", `process--${variant}`]} id="como-funciona">
+  <div class="container">
+    <SectionHeading eyebrow={content.eyebrow} title={content.title} description={content.description} data-reveal />
+    <ol class="process__steps">
+      {content.items?.map((item, index) => (
+        <li class="process-step" data-reveal style={`--item-index:${index}`}>
+          <span class="process-step__number">{String(index + 1).padStart(2, "0")}</span>
+          <div><h3>{item.title}</h3><p>{item.description}</p></div>
+        </li>
+      ))}
+    </ol>
+    {content.ctaLabel && <div class="section-action"><Button href={ctaHref} label={content.ctaLabel} icon="arrow" /></div>}
+  </div>
+</section>

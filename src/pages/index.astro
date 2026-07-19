@@ -1,0 +1,10 @@
+---
+import PageRenderer from "@/components/PageRenderer.astro";
+import { projectConfig } from "@/config/project";
+import { pages } from "@/data/sites";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+
+const page = pages[projectConfig.activeModel];
+---
+
+<BaseLayout page={page}><PageRenderer page={page} /></BaseLayout>

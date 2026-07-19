@@ -1,0 +1,17 @@
+---
+import Icon from "./Icon.astro";
+import { buildWhatsAppLink } from "@/lib/whatsapp";
+import type { PageConfig } from "@/types/site";
+
+const { page } = Astro.props as { page: PageConfig };
+const href = buildWhatsAppLink(page.whatsapp, page.whatsapp.primaryMessage);
+---
+
+{page.whatsapp.mobileBarEnabled && (
+  <aside class="mobile-cta-bar" aria-label="Ação principal">
+    <a href={href} target={href.startsWith("http") ? "_blank" : undefined} rel={href.startsWith("http") ? "noopener noreferrer" : undefined}>
+      <Icon name="whatsapp" size={20} />
+      <span>{page.whatsapp.ctaPrimary}</span>
+    </a>
+  </aside>
+)}

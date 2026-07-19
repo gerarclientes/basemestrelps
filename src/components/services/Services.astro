@@ -1,0 +1,33 @@
+---
+import Button from "@/components/shared/Button.astro";
+import Icon from "@/components/shared/Icon.astro";
+import SectionHeading from "@/components/shared/SectionHeading.astro";
+import { buildWhatsAppLink } from "@/lib/whatsapp";
+import type { PageConfig, SectionVariant } from "@/types/site";
+
+const { page, variant = "cards" } = Astro.props as { page: PageConfig; variant?: SectionVariant };
+const content = page.content.services;
+const ctaHref = buildWhatsAppLink(page.whatsapp, content.ctaMessage || page.whatsapp.primaryMessage);
+---
+
+<section class:list={["section", "services", `services--${variant}`]} id="servicos">
+  <div class="container">
+    <div class="services__header" data-reveal>
+      <SectionHeading eyebrow={content.eyebrow} title={content.title} description={content.description} />
+      {content.ctaLabel && <Button href={ctaHref} label={content.ctaLabel} variant="text" icon="arrow" />}
+    </div>
+    <div class="services__list" data-stagger>
+      {content.items?.map((item, index) => (
+        <article class="service-item" data-reveal style={`--item-index:${index}`}>
+          <span class="service-item__number">{item.meta || String(index + 1).padStart(2, "0")}</span>
+          {variant === "icons" || variant === "cards" ? <span class="service-item__icon"><Icon name={item.icon || "arrow"} size={22} /></span> : null}
+          <div class="service-item__body">
+            <h3>{item.title}</h3>
+            <p>{item.description}</p>
+          </div>
+          <span class="service-item__arrow" aria-hidden="true"><Icon name="arrow" size={22} /></span>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
